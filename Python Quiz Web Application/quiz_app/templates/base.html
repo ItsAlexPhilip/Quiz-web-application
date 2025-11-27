@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Questions</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="logo">📝</div>
+        <div class="site-title">Fun Quiz</div>
+      </div>
+      <nav class="main-nav">
+        <a href="{{ url_for('index') }}">Home</a>
+        <a href="{{ url_for('quiz') }}" class="cta">Start</a>
+      </nav>
+    </div>
+    <div class="hero">
+      <div class="hero-inner">
+        <h1 class="hero-title">Quick & Fun Quizzes</h1>
+        <p class="hero-sub">Sharpen your knowledge — one question at a time.</p>
+        <a href="{{ url_for('quiz') }}" class="btn hero-btn">Take Quiz</a>
+      </div>
+      <div class="hero-illustration"></div>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="page-wrap">
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <small>Built with Flask • Happy Quizzing!</small>
+    </div>
+  </footer>
+</body>
+</html>

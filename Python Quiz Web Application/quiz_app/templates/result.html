@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="result-card">
+  <h2>Quiz Completed 🎉</h2>
+  <p class="score">Your Score: <strong>{{ score }}</strong> / {{ total }}</p>
+
+  <details class="answers">
+    <summary>Show correct answers</summary>
+    <ol>
+      {% for q in questions %}
+      <li>
+        <div class="q">{{ q['question'] }}</div>
+        <div class="a">Answer: <strong>{{ q['answer'] }}</strong></div>
+      </li>
+      {% endfor %}
+    </ol>
+  </details>
+
+  <div class="actions">
+    <a class="btn" href="{{ url_for('restart') }}">Restart Quiz</a>
+    <a class="btn secondary" href="{{ url_for('index') }}">Home</a>
+  </div>
+</div>
+{% endblock %}

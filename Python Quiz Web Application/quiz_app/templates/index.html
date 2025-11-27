@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="cards">
+  <div class="card">
+    <h2>Welcome</h2>
+    <p>Get ready for a fun multiple-choice quiz. Click start to begin!</p>
+    <div class="card-actions">
+      <a href="{{ url_for('quiz') }}" class="btn">Start Quiz</a>
+      <a href="{{ url_for('result') }}" class="btn secondary">View Last Score</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="quiz-card">
+    <h2 class="question-text">{{ question['question'] }}</h2>
+
+    <form method="POST" action="{{ url_for('quiz') }}" class="options">
+        {% for option in question['options'] %}
+        <div class="option-wrapper">
+            <input type="radio" id="opt{{ loop.index }}" name="answer" value="{{ option }}">
+            <label for="opt{{ loop.index }}">{{ option }}</label>
+        </div>
+        {% endfor %}
+        <button type="submit" class="btn">Next</button>
+    </form>
+
+    <div class="progress">
+        <div class="bar" style="width: {{ progress }}%"></div>
+    </div>
+</div>
+{% endblock %}
